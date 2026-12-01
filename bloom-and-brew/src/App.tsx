@@ -231,7 +231,7 @@ function Cafe() {
           { name: 'espresso-machine', placement: layout.machine,
             art: <EspressoMachine pressure={frame.phase === 'pour' ? 31 + 36 * frame.stream : undefined}/> },
           { name: 'glass-coffee-cup', placement: layout.glass,
-            art: <GlassCoffeeCup level={frame.phase === 'idle' ? .48 : frame.fill}/> },
+            art: <GlassCoffeeCup level={frame.fill}/> },
         ]}/>
         {frame.stream > 0 && frame.arrival > 0 && <path
           d={`M801 585Q803 606 801 ${585 + (86 - 32 * frame.fill) * frame.arrival}`}
