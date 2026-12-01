@@ -1,12 +1,16 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
-.cafe { min-height: 100vh; background: var(--paper); }
+.cafe {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+}
 .cafe-scene {
   display: block;
   width: 100%;
   height: auto;
-  max-width: 1920px;
-  margin-inline: auto;
   font-family: Georgia, 'Times New Roman', serif;
 }
 .wordmark { font-family: Georgia, 'Times New Roman', serif; }
@@ -22,8 +26,8 @@ body { margin: 0; }
 
 .cafe-stage {
   position: relative;
-  max-width: 1920px;
-  margin-inline: auto;
+  width: min(100%, 1920px, calc(100vh * var(--scene-ratio)));
+  width: min(100%, 1920px, calc(100dvh * var(--scene-ratio)));
 }
 .scene-control {
   position: absolute;

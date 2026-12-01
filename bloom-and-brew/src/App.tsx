@@ -74,6 +74,7 @@ function Cafe() {
   const waveY = canvas.height - (canvas.height + 80) * frame.field
   const style = {
     '--paper': palette.paper,
+    '--scene-ratio': canvas.width / canvas.height,
     '--ink': palette.ink,
     '--accent': palette.red,
     '--animation-duration': `${finish.animationMs}ms`,
