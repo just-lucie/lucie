@@ -33,7 +33,7 @@ export const layout = {
   machine: [562, 407, 1, 32],
   glass: [770, 629, 1, 34],
   tamper: [472, 620, 1, 34],
-  flowers: [1121, 410, 1, 35],
+  flowers: [1135.1, 440.3, 0.9, 35],
   counterTop: [52, 710, 1, 29],
   counter: [52, 710, 1, 40],
   clothTop: [388, 728, 1, 29.5],
