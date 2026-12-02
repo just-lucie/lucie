@@ -89,6 +89,12 @@ function Cafe() {
   }, [inspected])
 
   useEffect(() => {
+    if (!jarPrompt) return
+    const timeout = window.setTimeout(() => setJarPrompt(0), 2000)
+    return () => window.clearTimeout(timeout)
+  }, [jarPrompt])
+
+  useEffect(() => {
     if (frame.phase !== 'done' || !selection) return
     const url = selection.bean === 'ethiopia'
       ? dictationUrl(selection.mode)
