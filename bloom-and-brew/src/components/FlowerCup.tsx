@@ -10,7 +10,7 @@ const roses = [
   { x: 72, y: 124, scale: .72, angle: -39, color: p.flowerPeach, fold: p.peachFold },
   { x: 119, y: 124, scale: .77, angle: 15, color: p.flowerPink, fold: p.roseFold },
   { x: 185, y: 133, scale: .99, angle: 12, color: p.flowerBlue, fold: p.blueFold },
-  { x: 227, y: 142, scale: .52, angle: 28, color: p.flowerPink, fold: p.roseFold },
+  { x: 209, y: 154, scale: .52, angle: 28, color: p.flowerPink, fold: p.roseFold },
   { x: 101, y: 161, scale: 1.07, angle: -14, color: p.flowerPink, fold: p.roseFold },
   { x: 160, y: 171, scale: .91, angle: 11, color: p.flowerPeach, fold: p.peachFold },
 ]
@@ -42,7 +42,7 @@ const fronds = [
   { x: 72, y: 31, angle: -10, scale: .94 },
   { x: 200, y: 75, angle: 58, scale: .95 },
   { x: 231, y: 99, angle: 43, scale: 1 },
-  { x: 235, y: 160, angle: 53, scale: .9 },
+  { x: 217, y: 172, angle: 53, scale: .9 },
 ]
 
 function BlueSprig({ x, y, angle, scale }: typeof fronds[number]) {
@@ -64,8 +64,8 @@ export function FlowerCup({ pull = null, petalStart = null, onPetalEnd }: {
 }) {
   const travel = pull ?? 0
   const stemBase = 209
-  const flowerCenter = 142
-  const leafBase = 184
+  const flowerCenter = 154
+  const leafBase = 196
   const bend = travel / (stemBase - flowerCenter)
   const pullStyle = { transform: `translateY(${travel}px)` }
   return <>
@@ -73,13 +73,13 @@ export function FlowerCup({ pull = null, petalStart = null, onPetalEnd }: {
       fill="none" stroke={p.stem} strokeWidth="3.5"/>
     <path className="flower-pull" data-pulling={pull !== null}
       style={{ transform: `translateY(${stemBase}px) scaleY(${1 - bend}) translateY(-${stemBase}px)` }}
-      d={`M158 ${stemBase}C176 195 199 198 212 ${leafBase}S222 154 227 ${flowerCenter}`}
+      d={`M158 ${stemBase}C174 202 183 203 194 ${leafBase}S205 166 209 ${flowerCenter}`}
       fill="none" stroke={p.stem} strokeWidth="3.5"/>
     <path d="M49 160Q28 157 14 140Q32 133 49 142Q58 147 65 158Z
       M80 183Q59 182 47 164Q70 159 86 181Z" fill={p.leaf}/>
     <g className="flower-pull" data-pulling={pull !== null}
       style={{ transform: `translateY(${(stemBase - leafBase) * bend}px)` }}>
-      <path d="M219 168Q230 149 256 145Q253 167 230 179L213 184Z" fill={p.leaf}/>
+      <path d="M201 180Q212 161 238 157Q235 179 212 191L195 196Z" fill={p.leaf}/>
     </g>
     {fronds.map(frond => <BlueSprig key={frond.x} {...frond}/>)}
     <g transform="translate(223 63) rotate(29)">
@@ -87,7 +87,7 @@ export function FlowerCup({ pull = null, petalStart = null, onPetalEnd }: {
       <path d="M0 13Q-14 8 -13 -10Q-12 -21 -4 -23Q5 -21 11 -12Q17 1 0 13Z" fill={p.flowerPink}/>
       <path d="M0 12Q-12 6 -9 -8Q-6 -18 -4 -22Q-2 -13 3 -9Q10 -1 0 12Z" fill={p.flowerIvory}/>
     </g>
-    {roses.map(rose => rose.x === 227
+    {roses.map(rose => rose.x === 209
       ? <g key={rose.x} className="flower-pull" data-pulling={pull !== null} style={pullStyle}><Rose {...rose}/></g>
       : <Rose key={rose.x} {...rose}/>)}
     <Orchid x={173} y={99} scale={.69} angle={20}/>
@@ -99,7 +99,7 @@ export function FlowerCup({ pull = null, petalStart = null, onPetalEnd }: {
     <path d="M116 209 110 185M127 209 122 185M138 209 139 185M149 209 154 186M159 208 168 185"
       fill="none" stroke={p.stem} strokeWidth="4.5"/>
     <path d="M88 225 96 268" stroke={p.cream} strokeWidth="5" opacity=".72"/>
-    {petalStart !== null && <g transform={`translate(236 ${148 + petalStart})`}>
+    {petalStart !== null && <g transform={`translate(218 ${160 + petalStart})`}>
       <path className="falling-petal" d="M0 -4Q7 -6 7 -1Q5 5 0 4Q-3 0 0 -4Z"
         fill={p.flowerPink} onAnimationEnd={onPetalEnd}/>
     </g>}

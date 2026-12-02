@@ -316,7 +316,7 @@ function Cafe() {
       <button type="button" className="scene-control" style={buttonRect(layout.start[0], layout.start[1], 347, 75)}
         aria-label="Let’s make coffee!" onClick={startAgain} disabled={busy}/>
       <button type="button" className="scene-control flower-light-control"
-        style={buttonRect(flowerX + 204 * flowerScale, flowerY + 120 * flowerScale, 58 * flowerScale, 69 * flowerScale)}
+        style={buttonRect(flowerX + 186 * flowerScale, flowerY + 132 * flowerScale, 58 * flowerScale, 69 * flowerScale)}
         aria-label="Café pendant lights" aria-pressed={lightsOn}
         onPointerDown={beginLightPull} onPointerMove={moveLightPull} onPointerUp={endLightPull}
         onPointerCancel={event => endLightPull(event, true)}
