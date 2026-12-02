@@ -6,10 +6,10 @@ import type { beans } from './components/Shelf'
 export type Bean = keyof typeof beans
 export type Point = { x: number; y: number }
 
-export const numberGesturesFlavor = '数字手势'
+export const numberGesturesFlavor = 'Chinese Number Gestures'
 
 export const flavors = {
-  colombia: [numberGesturesFlavor, '通用手语（中国）'],
+  colombia: [numberGesturesFlavor, 'Standard Chinese Sign Language'],
   brazil: ['Hazelnut', 'Milk Chocolate', 'Toffee'],
   sumatra: ['Dark Chocolate', 'Cedar', 'Spice'],
   yunnan: ['Brown Sugar', 'Dried Plum', 'Black Tea'],

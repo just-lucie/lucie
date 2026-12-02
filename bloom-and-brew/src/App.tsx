@@ -332,7 +332,7 @@ function Cafe() {
       {inspected && <>
         <button className="flavor-close" type="button" aria-label="Close flavor choices" onClick={() => closeDialog()}>×</button>
         <p className="flavor-origin">{beans[inspected].name}</p>
-        <h2 id="flavor-title">{inspected === 'ethiopia' ? 'Choose a dictation mode' : 'Choose a flavor'}</h2>
+        <h2 id="flavor-title">Choose a flavor</h2>
         {inspected === 'ethiopia' && <p>Choose a practice mode. Brew your coffee to open the notebook.</p>}
         {inspected === 'colombia' && <p>Choose a gesture activity.</p>}
         <div className="flavor-choices">
@@ -342,7 +342,7 @@ function Cafe() {
               {dictationModes[mode].label}
             </button>)
             : flavors[inspected].map(flavor => <button key={flavor} type="button" onClick={() =>
-              confirmSelection({ bean: inspected, flavor })} lang={inspected === 'colombia' ? 'zh-CN' : undefined}>{flavor}</button>)}
+              confirmSelection({ bean: inspected, flavor })}>{flavor}</button>)}
         </div>
       </>}
     </dialog>
