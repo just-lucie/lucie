@@ -73,7 +73,7 @@ export function FlowerCup({ pull = null, petalStart = null, onPetalEnd }: {
       fill="none" stroke={p.stem} strokeWidth="3.5"/>
     <path className="flower-pull" data-pulling={pull !== null}
       style={{ transform: `translateY(${stemBase}px) scaleY(${1 - bend}) translateY(-${stemBase}px)` }}
-      d={`M158 ${stemBase}Q190 178 212 ${leafBase}Q217 160 227 ${flowerCenter}`}
+      d={`M158 ${stemBase}C176 195 199 198 212 ${leafBase}S222 154 227 ${flowerCenter}`}
       fill="none" stroke={p.stem} strokeWidth="3.5"/>
     <path d="M49 160Q28 157 14 140Q32 133 49 142Q58 147 65 158Z
       M80 183Q59 182 47 164Q70 159 86 181Z" fill={p.leaf}/>
