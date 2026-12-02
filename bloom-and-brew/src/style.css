@@ -45,6 +45,21 @@ body { margin: 0; }
 .jar-control { touch-action: none; cursor: grab; }
 .jar-art { transition: transform var(--animation-duration) ease; }
 .jar-art[data-raised="true"] { transform: translateY(-5px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .jar-nudge {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: jar-nudge 620ms ease-in-out;
+  }
+  @keyframes jar-nudge {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(-3deg); }
+    42% { transform: rotate(3deg); }
+    64% { transform: rotate(-2deg); }
+    82% { transform: rotate(1deg); }
+  }
+}
 .brew-status {
   position: absolute;
   z-index: 1;

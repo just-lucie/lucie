@@ -57,6 +57,7 @@ export function App() {
 function Cafe() {
   const [inspected, setInspected] = useState<Bean | null>(null)
   const [selection, setSelection] = useState<Selection | null>(null)
+  const [jarPrompt, setJarPrompt] = useState(0)
   const [hovered, setHovered] = useState<Bean | null>(null)
   const [moving, setMoving] = useState<Drag | null>(null)
   const drag = useRef<Drag | null>(null)
@@ -193,6 +194,7 @@ function Cafe() {
     if (busy) return
     reset()
     setSelection(null)
+    setJarPrompt(count => count + 1)
     document.querySelector<HTMLButtonElement>('.jar-control')?.focus({ preventScroll: true })
   }
 
@@ -200,7 +202,7 @@ function Cafe() {
     ? selection?.mode ? 'Your coffee is ready. Opening your dictation notebook…' : 'Your coffee is ready. Opening your brew result…'
     : busy ? 'Brewing your coffee…'
     : selection ? `${beans[selection.bean].name} · ${selection.flavor}. Drag the jar to the hopper or tap the hopper.`
-    : ''
+    : jarPrompt > 0 ? 'Choose a coffee bean jar to get started.' : ''
 
   return <main style={style} className="cafe">
     <h1 className="visually-hidden">Bloom &amp; Brew — JUSTILL’S COFFEE BOX，ONE JAR AT A TIME</h1>
@@ -227,7 +229,11 @@ function Cafe() {
           ...beanNames.map(bean => ({
             name: bean, placement: layout[bean],
             art: <g className="jar-art" data-raised={hovered === bean && !busy && !airborne}
-              opacity={airborne === bean ? 0 : 1}><CoffeeBeanJar bean={bean}/></g>,
+              opacity={airborne === bean ? 0 : 1}>
+                <g key={jarPrompt} className={jarPrompt ? 'jar-nudge' : undefined}>
+                  <CoffeeBeanJar bean={bean}/>
+                </g>
+              </g>,
           })),
           { name: 'espresso-machine', placement: layout.machine,
             art: <EspressoMachine pressure={frame.phase === 'pour' ? 31 + 36 * frame.stream : undefined}/> },
