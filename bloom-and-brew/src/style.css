@@ -205,3 +205,22 @@ body { margin: 0; }
   font-family: Pacifico, Georgia, serif;
   opacity: .3;
 }
+
+.flower-pull { transition: transform 390ms cubic-bezier(.24, .8, .38, 1.3); }
+.flower-pull[data-pulling="true"] { transition: none; }
+.falling-petal {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: petal-drift 1.2s ease-in forwards;
+}
+@keyframes petal-drift {
+  0% { transform: translate(0, 0) rotate(-12deg); opacity: 1; }
+  34% { transform: translate(11px, 20px) rotate(57deg); }
+  72% { transform: translate(2px, 59px) rotate(140deg); opacity: .86; }
+  100% { transform: translate(17px, 95px) rotate(214deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flower-pull { transform: none !important; transition: none; }
+  .falling-petal { display: none; }
+}

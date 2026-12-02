@@ -57,20 +57,30 @@ function BlueSprig({ x, y, angle, scale }: typeof fronds[number]) {
   </g>
 }
 
-export function FlowerCup() {
+export function FlowerCup({ pull = null, petalStart = null, onPetalEnd }: {
+  pull?: number | null
+  petalStart?: number | null
+  onPetalEnd?: () => void
+}) {
+  const pullStyle = { transform: `translateY(${pull ?? 0}px)` }
   return <>
     <path d="M116 209Q86 140 51 83M128 209Q107 123 82 49M139 209Q138 119 122 40M148 210Q172 128 216 68M158 209Q187 162 244 136"
       fill="none" stroke={p.stem} strokeWidth="3.5"/>
     <path d="M49 160Q28 157 14 140Q32 133 49 142Q58 147 65 158Z
-      M219 168Q230 149 256 145Q253 167 230 179L213 184Z
+
       M80 183Q59 182 47 164Q70 159 86 181Z" fill={p.leaf}/>
+    <g className="flower-pull" data-pulling={pull !== null} style={pullStyle}>
+      <path d="M219 168Q230 149 256 145Q253 167 230 179L213 184Z" fill={p.leaf}/>
+    </g>
     {fronds.map(frond => <BlueSprig key={frond.x} {...frond}/>)}
     <g transform="translate(223 63) rotate(29)">
       <path d="M0 27Q4 19 3 9" fill="none" stroke={p.stem} strokeWidth="2.8"/>
       <path d="M0 13Q-14 8 -13 -10Q-12 -21 -4 -23Q5 -21 11 -12Q17 1 0 13Z" fill={p.flowerPink}/>
       <path d="M0 12Q-12 6 -9 -8Q-6 -18 -4 -22Q-2 -13 3 -9Q10 -1 0 12Z" fill={p.flowerIvory}/>
     </g>
-    {roses.map(rose => <Rose key={rose.x} {...rose}/>)}
+    {roses.map(rose => rose.x === 227
+      ? <g key={rose.x} className="flower-pull" data-pulling={pull !== null} style={pullStyle}><Rose {...rose}/></g>
+      : <Rose key={rose.x} {...rose}/>)}
     <Orchid x={173} y={99} scale={.69} angle={20}/>
     <Orchid x={146} y={89} scale={1.05} angle={-13}/>
     <Orchid x={104} y={108} scale={.63} angle={31}/>
@@ -80,5 +90,9 @@ export function FlowerCup() {
     <path d="M116 209 110 185M127 209 122 185M138 209 139 185M149 209 154 186M159 208 168 185"
       fill="none" stroke={p.stem} strokeWidth="4.5"/>
     <path d="M88 225 96 268" stroke={p.cream} strokeWidth="5" opacity=".72"/>
+    {petalStart !== null && <g transform={`translate(236 ${148 + petalStart})`}>
+      <path className="falling-petal" d="M0 -4Q7 -6 7 -1Q5 5 0 4Q-3 0 0 -4Z"
+        fill={p.flowerPink} onAnimationEnd={onPetalEnd}/>
+    </g>}
   </>
 }

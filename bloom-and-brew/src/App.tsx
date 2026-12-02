@@ -23,7 +23,6 @@ const scene = [
   { name: 'mirror-menu', placement: layout.mirror, art: <MirrorMenu/> },
   { name: 'bean-hopper', placement: layout.hopper, art: <BeanHopper/> },
   { name: 'tamper', placement: layout.tamper, art: <Tamper/> },
-  { name: 'flower-cup', placement: layout.flowers, art: <FlowerCup/> },
   { name: 'counter-top', placement: layout.counterTop, art: <CounterTop/> },
   { name: 'cafe-counter', placement: layout.counter, art: <CafeCounter/> },
   { name: 'gingham-cloth-top', placement: layout.clothTop, art: <GinghamClothTop/> },
@@ -58,6 +57,8 @@ function Cafe() {
   const [selection, setSelection] = useState<Selection | null>(null)
   const [lightsOn, setLightsOn] = useState(true)
   const lightPull = useRef<{ pointer: number; y: number } | null>(null)
+  const [flowerPull, setFlowerPull] = useState<number | null>(null)
+  const [petalStart, setPetalStart] = useState<number | null>(null)
   const [jarPrompt, setJarPrompt] = useState(0)
   const [hovered, setHovered] = useState<Bean | null>(null)
   const [moving, setMoving] = useState<Drag | null>(null)
@@ -208,14 +209,31 @@ function Cafe() {
   function beginLightPull(event: PointerEvent<HTMLButtonElement>) {
     if (!event.isPrimary || event.button !== 0) return
     lightPull.current = { pointer: event.pointerId, y: event.clientY }
+    setFlowerPull(0)
+    setPetalStart(null)
     event.currentTarget.setPointerCapture(event.pointerId)
+  }
+
+  function flowerTravel(deltaY: number) {
+    const sceneHeight = svg.current?.getBoundingClientRect().height || canvas.height
+    return Math.max(0, Math.min(16, deltaY * canvas.height / (sceneHeight * flowerScale) * .75))
+  }
+
+  function moveLightPull(event: PointerEvent<HTMLButtonElement>) {
+    const pull = lightPull.current
+    if (pull?.pointer === event.pointerId) setFlowerPull(flowerTravel(event.clientY - pull.y))
   }
 
   function endLightPull(event: PointerEvent<HTMLButtonElement>, canceled = false) {
     const pull = lightPull.current
     if (!pull || pull.pointer !== event.pointerId) return
     lightPull.current = null
-    if (!canceled && event.clientY - pull.y >= 7) setLightsOn(on => !on)
+    setFlowerPull(null)
+    const deltaY = event.clientY - pull.y
+    if (!canceled && deltaY >= 7) {
+      setLightsOn(on => !on)
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setPetalStart(flowerTravel(deltaY))
+    }
   }
 
   return <main style={style} className="cafe" data-lights-on={lightsOn}>
@@ -240,6 +258,8 @@ function Cafe() {
           fill="url(#brew-wave)"/>}
         <Scene items={[
           ...scene,
+          { name: 'flower-cup', placement: layout.flowers,
+            art: <FlowerCup pull={flowerPull} petalStart={petalStart} onPetalEnd={() => setPetalStart(null)}/> },
           { name: 'left-light', placement: layout.leftLight, art: <PendantLight lit={lightsOn}/> },
           { name: 'right-light', placement: layout.rightLight, art: <PendantLight lit={lightsOn}/> },
           ...beanNames.map(bean => ({
@@ -292,7 +312,7 @@ function Cafe() {
       <button type="button" className="scene-control flower-light-control"
         style={buttonRect(flowerX + 204 * flowerScale, flowerY + 120 * flowerScale, 58 * flowerScale, 69 * flowerScale)}
         aria-label="Café pendant lights" aria-pressed={lightsOn}
-        onPointerDown={beginLightPull} onPointerUp={endLightPull}
+        onPointerDown={beginLightPull} onPointerMove={moveLightPull} onPointerUp={endLightPull}
         onPointerCancel={event => endLightPull(event, true)}
         onLostPointerCapture={event => endLightPull(event, true)}
         onClick={event => { if (event.detail === 0) setLightsOn(on => !on) }}/>
