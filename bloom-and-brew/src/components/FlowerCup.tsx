@@ -62,14 +62,23 @@ export function FlowerCup({ pull = null, petalStart = null, onPetalEnd }: {
   petalStart?: number | null
   onPetalEnd?: () => void
 }) {
-  const pullStyle = { transform: `translateY(${pull ?? 0}px)` }
+  const travel = pull ?? 0
+  const stemBase = 209
+  const flowerCenter = 142
+  const leafBase = 184
+  const bend = travel / (stemBase - flowerCenter)
+  const pullStyle = { transform: `translateY(${travel}px)` }
   return <>
-    <path d="M116 209Q86 140 51 83M128 209Q107 123 82 49M139 209Q138 119 122 40M148 210Q172 128 216 68M158 209Q187 162 244 136"
+    <path d="M116 209Q86 140 51 83M128 209Q107 123 82 49M139 209Q138 119 122 40M148 210Q172 128 216 68"
+      fill="none" stroke={p.stem} strokeWidth="3.5"/>
+    <path className="flower-pull" data-pulling={pull !== null}
+      style={{ transform: `translateY(${stemBase}px) scaleY(${1 - bend}) translateY(-${stemBase}px)` }}
+      d={`M158 ${stemBase}Q190 178 212 ${leafBase}Q217 160 227 ${flowerCenter}`}
       fill="none" stroke={p.stem} strokeWidth="3.5"/>
     <path d="M49 160Q28 157 14 140Q32 133 49 142Q58 147 65 158Z
-
       M80 183Q59 182 47 164Q70 159 86 181Z" fill={p.leaf}/>
-    <g className="flower-pull" data-pulling={pull !== null} style={pullStyle}>
+    <g className="flower-pull" data-pulling={pull !== null}
+      style={{ transform: `translateY(${(stemBase - leafBase) * bend}px)` }}>
       <path d="M219 168Q230 149 256 145Q253 167 230 179L213 184Z" fill={p.leaf}/>
     </g>
     {fronds.map(frond => <BlueSprig key={frond.x} {...frond}/>)}
