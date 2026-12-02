@@ -19,8 +19,6 @@ import { Scene } from './components/Scene'
 const beanNames = Object.keys(beans) as (keyof typeof beans)[]
 const scene = [
   { name: 'header', placement: layout.header, art: <Header/> },
-  { name: 'left-light', placement: layout.leftLight, art: <PendantLight/> },
-  { name: 'right-light', placement: layout.rightLight, art: <PendantLight/> },
   { name: 'coffee-shelf', placement: layout.shelf, art: <CoffeeShelf/> },
   { name: 'mirror-menu', placement: layout.mirror, art: <MirrorMenu/> },
   { name: 'bean-hopper', placement: layout.hopper, art: <BeanHopper/> },
@@ -34,6 +32,7 @@ const scene = [
 ]
 
 const [hopperX, hopperY] = layout.hopper
+const [flowerX, flowerY, flowerScale] = layout.flowers
 const buttonRect = (x: number, y: number, width: number, height: number): CSSProperties => ({
   left: `${x / canvas.width * 100}%`,
   top: `${y / canvas.height * 100}%`,
@@ -57,6 +56,8 @@ export function App() {
 function Cafe() {
   const [inspected, setInspected] = useState<Bean | null>(null)
   const [selection, setSelection] = useState<Selection | null>(null)
+  const [lightsOn, setLightsOn] = useState(true)
+  const lightPull = useRef<{ pointer: number; y: number } | null>(null)
   const [jarPrompt, setJarPrompt] = useState(0)
   const [hovered, setHovered] = useState<Bean | null>(null)
   const [moving, setMoving] = useState<Drag | null>(null)
@@ -204,7 +205,20 @@ function Cafe() {
     : selection ? `${beans[selection.bean].name} · ${selection.flavor}. Drag the jar to the hopper or tap the hopper.`
     : jarPrompt > 0 ? 'Choose a coffee bean jar to get started.' : ''
 
-  return <main style={style} className="cafe">
+  function beginLightPull(event: PointerEvent<HTMLButtonElement>) {
+    if (!event.isPrimary || event.button !== 0) return
+    lightPull.current = { pointer: event.pointerId, y: event.clientY }
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
+
+  function endLightPull(event: PointerEvent<HTMLButtonElement>, canceled = false) {
+    const pull = lightPull.current
+    if (!pull || pull.pointer !== event.pointerId) return
+    lightPull.current = null
+    if (!canceled && event.clientY - pull.y >= 7) setLightsOn(on => !on)
+  }
+
+  return <main style={style} className="cafe" data-lights-on={lightsOn}>
     <h1 className="visually-hidden">Bloom &amp; Brew — JUSTILL’S COFFEE BOX，ONE JAR AT A TIME</h1>
     <div className="cafe-stage">
       <svg ref={svg} className="cafe-scene" viewBox={`0 0 ${canvas.width} ${canvas.height}`}
@@ -226,6 +240,8 @@ function Cafe() {
           fill="url(#brew-wave)"/>}
         <Scene items={[
           ...scene,
+          { name: 'left-light', placement: layout.leftLight, art: <PendantLight lit={lightsOn}/> },
+          { name: 'right-light', placement: layout.rightLight, art: <PendantLight lit={lightsOn}/> },
           ...beanNames.map(bean => ({
             name: bean, placement: layout[bean],
             art: <g className="jar-art" data-raised={hovered === bean && !busy && !airborne}
@@ -273,6 +289,13 @@ function Cafe() {
         onClick={pourSelected}/>
       <button type="button" className="scene-control" style={buttonRect(layout.start[0], layout.start[1], 347, 75)}
         aria-label="Let’s make coffee!" onClick={startAgain} disabled={busy}/>
+      <button type="button" className="scene-control flower-light-control"
+        style={buttonRect(flowerX + 204 * flowerScale, flowerY + 120 * flowerScale, 58 * flowerScale, 69 * flowerScale)}
+        aria-label="Café pendant lights" aria-pressed={lightsOn}
+        onPointerDown={beginLightPull} onPointerUp={endLightPull}
+        onPointerCancel={event => endLightPull(event, true)}
+        onLostPointerCapture={event => endLightPull(event, true)}
+        onClick={event => { if (event.detail === 0) setLightsOn(on => !on) }}/>
       {status && <p className="brew-status" role="status">{status}</p>}
     </div>
     <dialog ref={dialog} className="flavor-dialog" aria-labelledby="flavor-title"

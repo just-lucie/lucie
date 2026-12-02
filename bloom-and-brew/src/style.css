@@ -37,7 +37,7 @@ body { margin: 0; }
   cursor: pointer;
 }
 .scene-control:disabled { cursor: default; }
-.scene-control:focus-visible, .scene-control[aria-pressed="true"], .hopper-control[data-drop="true"] {
+.scene-control:focus-visible, .jar-control[aria-pressed="true"], .hopper-control[data-drop="true"] {
   outline: 2px dashed var(--accent);
   outline-offset: 2px;
   border-radius: 5px;
@@ -162,3 +162,22 @@ body { margin: 0; }
 }
 
 .brew-result { margin-top: 1.25rem; }
+
+.flower-light-control { touch-action: none; cursor: grab; }
+.flower-light-control:active { cursor: grabbing; }
+
+.cafe::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: #201923;
+  opacity: 0;
+  transition: opacity var(--animation-duration) ease;
+}
+.cafe[data-lights-on="false"]::after { opacity: .36; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cafe::after { transition: none; }
+}
