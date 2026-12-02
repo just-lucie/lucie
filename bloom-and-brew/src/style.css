@@ -1,10 +1,20 @@
+@font-face {
+  font-family: 'Lobster Two';
+  src: url('./fonts/lobster-two-italic-latin.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
 * { box-sizing: border-box; }
 body { margin: 0; }
 .cafe {
+  --credit-height: 28px;
   min-height: 100vh;
   min-height: 100dvh;
   display: grid;
-  place-items: center;
+  align-content: center;
+  justify-items: center;
   background: var(--paper);
 }
 .cafe-scene {
@@ -26,8 +36,8 @@ body { margin: 0; }
 
 .cafe-stage {
   position: relative;
-  width: min(100%, 1920px, calc(100vh * var(--scene-ratio)));
-  width: min(100%, 1920px, calc(100dvh * var(--scene-ratio)));
+  width: min(100%, 1920px, calc((100vh - var(--credit-height)) * var(--scene-ratio)));
+  width: min(100%, 1920px, calc((100dvh - var(--credit-height)) * var(--scene-ratio)));
 }
 .scene-control {
   position: absolute;
@@ -180,4 +190,17 @@ body { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .cafe::after { transition: none; }
+}
+
+.cafe-credit {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .35em;
+  height: var(--credit-height);
+  color: var(--ink);
+  font: .75rem Georgia, 'Times New Roman', serif;
+}
+.cafe-credit span {
+  font: italic 1.125rem 'Lobster Two', Georgia, serif;
 }

@@ -298,6 +298,7 @@ function Cafe() {
         onClick={event => { if (event.detail === 0) setLightsOn(on => !on) }}/>
       {status && <p className="brew-status" role="status">{status}</p>}
     </div>
+    <footer className="cafe-credit">Copyright © <span>justill</span></footer>
     <dialog ref={dialog} className="flavor-dialog" aria-labelledby="flavor-title"
       onCancel={event => { event.preventDefault(); closeDialog() }}>
       {inspected && <>
