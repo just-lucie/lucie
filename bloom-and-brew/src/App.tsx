@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, PointerEvent } from 'react'
-import { flavors, hopperTarget, useBrewing } from './brewing'
+import { flavors, hopperTarget, numberGesturesFlavor, useBrewing } from './brewing'
 import type { Bean, Point } from './brewing'
 import { dictationModes, dictationOptions, dictationUrl, selectedDictationMode } from './dictation'
 import type { DictationMode } from './dictation'
@@ -98,7 +98,9 @@ function Cafe() {
     if (frame.phase !== 'done' || !selection) return
     const url = selection.bean === 'ethiopia'
       ? dictationUrl(selection.mode)
-      : brewResultUrl(selection)
+      : selection.bean === 'colombia' && selection.flavor === numberGesturesFlavor
+        ? './number-gestures/'
+        : brewResultUrl(selection)
     const { holdMs, coverMs } = finish.brewExit
     let cover: Animation | undefined
     let active = true
@@ -332,6 +334,7 @@ function Cafe() {
         <p className="flavor-origin">{beans[inspected].name}</p>
         <h2 id="flavor-title">{inspected === 'ethiopia' ? 'Choose a dictation mode' : 'Choose a flavor'}</h2>
         {inspected === 'ethiopia' && <p>Choose a practice mode. Brew your coffee to open the notebook.</p>}
+        {inspected === 'colombia' && <p>Choose a gesture activity.</p>}
         <div className="flavor-choices">
           {inspected === 'ethiopia'
             ? dictationOptions.map(mode => <button key={mode} type="button" onClick={() =>
@@ -339,7 +342,7 @@ function Cafe() {
               {dictationModes[mode].label}
             </button>)
             : flavors[inspected].map(flavor => <button key={flavor} type="button" onClick={() =>
-              confirmSelection({ bean: inspected, flavor })}>{flavor}</button>)}
+              confirmSelection({ bean: inspected, flavor })} lang={inspected === 'colombia' ? 'zh-CN' : undefined}>{flavor}</button>)}
         </div>
       </>}
     </dialog>
